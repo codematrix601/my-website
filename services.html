@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - CodeMatrix | Technology Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-dark-blue: #0a1a3a;
+            --primary-blue: #142850;
+            --primary-red: #e63946;
+            --light-blue: #27496d;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #495057;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--white);
+            background-color: var(--primary-dark-blue);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+            bottom: -15px;
+            left: 0;
+        }
+
+        .center-heading h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-light {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        .section-light h2 {
+            color: var(--primary-blue);
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background-color: rgba(10, 26, 58, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Intro Section */
+        .page-intro {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10, 26, 58, 0.9), rgba(10, 26, 58, 0.9)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1474&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .page-intro-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .page-intro h1 {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 1s;
+        }
+
+        .page-intro p {
+            font-size: 1.3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 1.5s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Services Overview Section */
+        .services-overview {
+            padding: 100px 0;
+        }
+
+        .services-overview p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 900px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .service-header {
+            padding: 30px 30px 20px;
+            background-color: rgba(20, 40, 80, 0.7);
+            border-bottom: 3px solid var(--primary-red);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .service-body {
+            padding: 30px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .service-features li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .service-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        /* Service Process Section */
+        .process-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        .process-container:before {
+            content: '';
+            position: absolute;
+            top: 60px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: var(--primary-red);
+            z-index: 1;
+        }
+
+        .process-step {
+            width: 200px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin: 0 15px 40px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .process-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-icon-container {
+            width: 120px;
+            height: 120px;
+            background-color: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            border: 5px solid var(--primary-dark-blue);
+            transition: var(--transition);
+        }
+
+        .process-step:hover .step-icon-container {
+            background-color: var(--primary-red);
+            transform: scale(1.05);
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            border-radius: 50%;
+            line-height: 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .process-step h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        /* Why Choose Our Services Section */
+        .why-choose-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .why-choose-item {
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .why-choose-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .why-choose-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .why-choose-icon {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .why-choose-item h3 {
+            margin-bottom: 15px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(rgba(20, 40, 80, 0.9), rgba(20, 40, 80, 0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 30px;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #07122b;
+            padding-top: 80px;
+            padding-bottom: 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-red);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            color: #aaa;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary-red);
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .page-intro {
+                height: auto;
+                padding: 120px 0 80px;
+            }
+            
+            .process-container:before {
+                display: none;
+            }
+            
+            .process-step {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--primary-blue);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 0 0 30px 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .services-overview {
+                padding: 80px 0;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .center-heading h2:after {
+                left: 0;
+                transform: translateX(0);
+            }
+            
+            .center-heading h2 {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 0 15px;
+            }
+            
+            .service-header, .service-body {
+                padding: 25px 20px;
+            }
+            
+            .why-choose-item {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Code<span>Matrix</span></a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about us.html">About Us</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="founders.html">Founders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Intro Section -->
+    <section class="page-intro">
+        <div class="container">
+            <div class="page-intro-content">
+                <div class="page-subtitle" id="pageSubtitle">Smart, reliable, and scalable technology solutions</div>
+                <h1 id="pageTitle">Our Services</h1>
+                <p id="pageDescription">Explore our comprehensive range of technology solutions designed to meet the digital needs of schools, businesses, and individuals.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview Section -->
+    <section class="services-overview">
+        <div class="container">
+            <h2>Our Approach to Technology Solutions</h2>
+            <p>At CodeMatrix, we deliver quality technology solutions with a focus on reliability, innovation, and client satisfaction. Our approach combines technical expertise with a deep understanding of our clients' needs to create digital solutions that drive growth and efficiency.</p>
+            <p>Whether you need a responsive website, custom software, IT support, or digital guidance, we provide end-to-end services tailored to your specific requirements. We believe in building long-term partnerships and supporting our clients through every stage of their digital journey.</p>
+        </div>
+    </section>
+
+    <!-- Main Services Section -->
+    <section class="section-light">
+        <div class="container">
+            <div class="center-heading">
+                <h2>Our Core Services</h2>
+            </div>
+            <div class="services-grid">
+                <!-- Website Design & Development -->
+                <div class="service-card" id="service1">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Website Design & Development</h3>
+                    </div>
+                    <div class="service-body">
+                        <p>We create responsive, modern websites that deliver exceptional user experiences across all devices. Our designs are not only visually appealing but also optimized for performance and search engines.</p>
+                        <ul class="service-features">
+                            <li>Responsive and mobile-friendly designs</li>
+                            <li>School, business, and personal websites</li>
+                            <li>SEO-friendly and fast-loading websites</li>
+                            <li>E-commerce and content management systems</li>
+                            <li>Website maintenance and updates</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Software & Web Applications -->
+                <div class="service-card" id="service2">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Software & Web Applications</h3>
+                    </div>
+                    <div class="service-body">
+                        <p>We develop custom web-based systems and applications that streamline operations, improve efficiency, and solve complex business challenges.</p>
+                        <ul class="service-features">
+                            <li>Custom web-based systems and dashboards</li>
+                            <li>Management systems for schools and businesses</li>
+                            <li>Secure and scalable applications</li>
+                            <li>Database design and integration</li>
+                            <li>API development and integration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- IT Support & Computer Servicing -->
+                <div class="service-card" id="service3">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>IT Support & Computer Servicing</h3>
+                    </div>
+                    <div class="service-body">
+                        <p>We provide reliable IT support and computer servicing to ensure your technology infrastructure runs smoothly and efficiently.</p>
+                        <ul class="service-features">
+                            <li>Computer repair and maintenance</li>
+                            <li>System installation and troubleshooting</li>
+                            <li>Ongoing technical support</li>
+                            <li>Network setup and configuration</li>
+                            <li>Data backup and recovery</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Digital Consultancy & Training -->
+                <div class="service-card" id="service4">
+                    <div class="service-header">
+                        <div class="service-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3>Digital Consultancy & Training</h3>
+                    </div>
+                    <div class="service-body">
+                        <p>We offer expert guidance and training to help organizations and individuals enhance their digital capabilities and make informed technology decisions.</p>
+                        <ul class="service-features">
+                            <li>Technology advisory services</li>
+                            <li>Basic coding and computer training</li>
+                            <li>Digital transformation guidance</li>
+                            <li>Technology strategy development</li>
+                            <li>Staff training and workshops</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Process Section -->
+    <section>
+        <div class="container">
+            <div class="center-heading">
+                <h2>Our Service Process</h2>
+            </div>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">We follow a structured, client-focused process to ensure every project is delivered successfully, on time, and within budget.</p>
+            
+            <div class="process-container" id = "process">
+                <!-- Step 1 -->
+                <div class="process-step" id="step1">
+                    <div class="step-icon-container">
+                        <div class="step-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                    </div>
+                    <div class="step-number">1</div>
+                    <h3>Consultation</h3>
+                    <p>We begin by understanding your needs, goals, and requirements through detailed discussions.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-step" id="step2">
+                    <div class="step-icon-container">
+                        <div class="step-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                    </div>
+                    <div class="step-number">2</div>
+                    <h3>Planning</h3>
+                    <p>We create a detailed project plan, timeline, and budget based on your specific requirements.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-step" id="step3">
+                    <div class="step-icon-container">
+                        <div class="step-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                    </div>
+                    <div class="step-number">3</div>
+                    <h3>Design & Development</h3>
+                    <p>Our team designs and develops your solution with regular updates and feedback sessions.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-step" id="step4">
+                    <div class="step-icon-container">
+                        <div class="step-icon">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                    </div>
+                    <div class="step-number">4</div>
+                    <h3>Testing</h3>
+                    <p>We rigorously test the solution to ensure functionality, performance, and security standards.</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="process-step" id="step5">
+                    <div class="step-icon-container">
+                        <div class="step-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+                    <div class="step-number">5</div>
+                    <h3>Deployment & Support</h3>
+                    <p>We launch your solution and provide ongoing support, maintenance, and updates as needed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Our Services Section -->
+    <section class="section-light">
+        <div class="container">
+            <div class="center-heading">
+                <h2>Why Choose Our Services</h2>
+            </div>
+            <div class="why-choose-container">
+                <div class="why-choose-item" id="why1">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Professional & Experienced Team</h3>
+                    <p>Our team comprises skilled professionals with expertise in various technologies and industries, ensuring high-quality solutions.</p>
+                </div>
+                <div class="why-choose-item" id="why2">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Client-Focused Solutions</h3>
+                    <p>We prioritize understanding your unique needs and tailor our solutions to address your specific challenges and goals.</p>
+                </div>
+                <div class="why-choose-item" id="why3">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Affordable Pricing</h3>
+                    <p>We offer competitive pricing without compromising on quality, providing excellent value for your investment.</p>
+                </div>
+                <div class="why-choose-item" id="why4">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Timely Delivery</h3>
+                    <p>We respect deadlines and maintain clear communication to ensure projects are delivered on schedule.</p>
+                </div>
+                <div class="why-choose-item" id="why5">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Reliable After-Service Support</h3>
+                    <p>Our relationship continues after project completion with ongoing support, maintenance, and updates.</p>
+                </div>
+                <div class="why-choose-item" id="why6">
+                    <div class="why-choose-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation & Quality</h3>
+                    <p>We leverage the latest technologies and best practices to deliver innovative, high-quality solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Let's Build Your Digital Solution Today</h2>
+            <p>Ready to transform your digital presence? Contact us to discuss your project requirements and get a customized quote for our services.</p>
+            <a href="https://wa.me/256200928601" target="_blank" class="btn">Request a Service</a>
+            <a href="contact.html" class="btn btn-secondary">Get a Quote</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>CodeMatrix</h3>
+                    <p style="color: #aaa; margin-top: 20px;">Building smart digital solutions for schools, businesses, and individuals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#service1">Website Design</a></li>
+                        <li><a href="#service2">Software Development</a></li>
+                        <li><a href="#service3">IT Support</a></li>
+                        <li><a href="#service4">Digital Consultancy</a></li>
+                        <li><a href="#process">Our Process</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> 0200 928 601</p>
+                        <p><i class="fas fa-envelope"></i> infocodimatrix@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i>Mbarara (U)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> CodeMatrix. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Text animation for page intro
+        const pageSubtitle = document.getElementById('pageSubtitle');
+        const pageTitle = document.getElementById('pageTitle');
+        const pageDescription = document.getElementById('pageDescription');
+        
+        // Set initial state for animation
+        pageSubtitle.style.opacity = '0';
+        pageSubtitle.style.transform = 'translateY(20px)';
+        pageTitle.style.opacity = '0';
+        pageTitle.style.transform = 'translateY(20px)';
+        pageDescription.style.opacity = '0';
+        pageDescription.style.transform = 'translateY(20px)';
+        
+        // Animate elements on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                pageSubtitle.style.animation = 'fadeInUp 1s forwards';
+            }, 300);
+            
+            setTimeout(() => {
+                pageTitle.style.animation = 'fadeInUp 1s forwards';
+            }, 600);
+            
+            setTimeout(() => {
+                pageDescription.style.animation = 'fadeInUp 1s forwards';
+            }, 900);
+        });
+
+        // Scroll animation for cards and steps
+        const animateOnScroll = () => {
+            const serviceCards = document.querySelectorAll('.service-card');
+            const processSteps = document.querySelectorAll('.process-step');
+            const whyItems = document.querySelectorAll('.why-choose-item');
+            
+            serviceCards.forEach(card => {
+                const cardPosition = card.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (cardPosition < screenPosition) {
+                    card.classList.add('visible');
+                }
+            });
+            
+            processSteps.forEach(step => {
+                const stepPosition = step.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (stepPosition < screenPosition) {
+                    step.classList.add('visible');
+                }
+            });
+            
+            whyItems.forEach(item => {
+                const itemPosition = item.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (itemPosition < screenPosition) {
+                    item.classList.add('visible');
+                }
+            });
+        };
+
+        // Initialize animation on load
+        window.addEventListener('load', animateOnScroll);
+        
+        // Update animation on scroll
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Update copyright year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '15px 0';
+                header.style.backgroundColor = 'rgba(10, 26, 58, 0.98)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.backgroundColor = 'rgba(10, 26, 58, 0.95)';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Service card hover effects enhancement
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

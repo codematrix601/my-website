@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - CodeMatrix | Get in Touch</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-dark-blue: #0a1a3a;
+            --primary-blue: #142850;
+            --primary-red: #e63946;
+            --light-blue: #27496d;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #495057;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--white);
+            background-color: var(--primary-dark-blue);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+            bottom: -15px;
+            left: 0;
+        }
+
+        .center-heading h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background-color: #c1121f;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-light {
+            background-color: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        .section-light h2 {
+            color: var(--primary-blue);
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 0;
+            background-color: rgba(10, 26, 58, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--primary-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Page Intro Section */
+        .page-intro {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10, 26, 58, 0.9), rgba(10, 26, 58, 0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .page-intro-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-subtitle {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .page-intro h1 {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 1s;
+        }
+
+        .page-intro p {
+            font-size: 1.3rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 1.5s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contact Info Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 30px;
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .contact-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .contact-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-card:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .contact-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .contact-details {
+            margin-bottom: 15px;
+        }
+
+        .contact-details p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-details i {
+            margin-right: 12px;
+            color: var(--primary-red);
+            width: 20px;
+        }
+
+        .contact-link {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            color: var(--primary-red);
+        }
+
+        /* Contact Form */
+        .contact-form-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .contact-form-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #ddd;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            background-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 2px rgba(230, 57, 70, 0.2);
+        }
+
+        .form-control.error {
+            border-color: #ff6b6b;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+        }
+
+        /* Form Messages */
+        .form-message {
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .form-message.success {
+            background-color: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+        }
+
+        .form-message.error {
+            background-color: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+        }
+
+        /* Business Hours Section */
+        .hours-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hours-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .hour-item {
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .day {
+            font-weight: 600;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+
+        .time {
+            font-size: 1.1rem;
+        }
+
+        /* Map Section */
+        .map-container {
+            margin-top: 50px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .map-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .map-placeholder {
+            height: 400px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            opacity: 0.7;
+        }
+
+        .map-icon {
+            font-size: 4rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .map-caption {
+            position: relative;
+            z-index: 2;
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 500px;
+            padding: 0 20px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(rgba(20, 40, 80, 0.9), rgba(20, 40, 80, 0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 30px;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #07122b;
+            padding-top: 80px;
+            padding-bottom: 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-red);
+            bottom: -10px;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            color: #aaa;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary-red);
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .page-intro {
+                height: auto;
+                padding: 120px 0 80px;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--primary-blue);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 0 0 30px 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .center-heading h2:after {
+                left: 0;
+                transform: translateX(0);
+            }
+            
+            .center-heading h2 {
+                text-align: left;
+            }
+            
+            .contact-form-container {
+                padding: 30px;
+            }
+            
+            .map-placeholder {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                width: 95%;
+                padding: 0 15px;
+            }
+            
+            .contact-card, .contact-form-container, .hours-container {
+                padding: 25px 20px;
+            }
+            
+            .map-placeholder {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Code<span>Matrix</span></a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="founders.html">Founders</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Intro Section -->
+    <section class="page-intro">
+        <div class="container">
+            <div class="page-intro-content">
+                <div class="page-subtitle" id="pageSubtitle">Let's talk about your next digital project</div>
+                <h1 id="pageTitle">Contact CodeMatrix</h1>
+                <p id="pageDescription">Get in touch with our team to discuss your technology needs, request a quote, or learn more about our services.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section>
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p>We're here to help with your technology needs. Choose your preferred method of contact below.</p>
+            
+            <div class="contact-container">
+                <!-- Contact Information -->
+                <div class="contact-info-grid">
+                    <!-- Contact Card 1: Phone -->
+                    <div class="contact-card" id="phoneCard">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Phone & WhatsApp</h3>
+                        <div class="contact-details">
+                            <p>
+                                <i class="fas fa-phone-alt"></i>
+                                <a href="tel:+256789190064" class="contact-link">+256 789 190 064</a>
+                            </p>
+                            <p>
+                                <i class="fab fa-whatsapp"></i>
+                                <a href="https://wa.me/256200928601" class="contact-link" target="_blank">(256) 200 928 601</a>
+                            </p>
+                            <p>
+                                <i class="fas fa-clock"></i>
+                                Available during business hours
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Card 2: Email -->
+                    <div class="contact-card" id="emailCard">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <div class="contact-details">
+                            <p>
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:info@codematrix.com" class="contact-link">infocodematrix@gmail.com</a>
+                            </p>
+                            <p>
+                                <i class="fas fa-reply"></i>
+                                Response within 24 hours
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Card 3: Location -->
+                    <div class="contact-card" id="locationCard">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Office Location</h3>
+                        <div class="contact-details">
+                            <p>
+                                <i class="fas fa-building"></i>
+                                Mbarara
+                            </p>
+                            <p>
+                                <i class="fas fa-city"></i>
+                                UGANDA
+                            </p>
+                            <p>
+                                <i class="fas fa-globe"></i>
+                                Serving clients locally and remotely
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-container" id="contactFormContainer">
+                    <h3>Send Us a Message</h3>
+                    <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Your full name" required>
+                            <div class="error-message" id="nameError">Please enter your full name</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="your.email@example.com" required>
+                            <div class="error-message" id="emailError">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="Your phone number">
+                            <div class="error-message" id="phoneError">Please enter a valid phone number</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <input type="text" id="subject" name="subject" class="form-control" placeholder="What is this regarding?" required>
+                            <div class="error-message" id="subjectError">Please enter a subject</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Tell us about your project or inquiry..." required></textarea>
+                            <div class="error-message" id="messageError">Please enter your message</div>
+                        </div>
+                        
+                        <button type="submit" class="btn form-btn">Send Message</button>
+                        
+                        <!-- Form Messages -->
+                        <div class="form-message success" id="successMessage">
+                            <i class="fas fa-check-circle"></i> Thank you! Your message has been sent successfully. We'll get back to you soon.
+                        </div>
+                        
+                        <div class="form-message error" id="errorMessage">
+                            <i class="fas fa-exclamation-circle"></i> There was an error sending your message. Please try again.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Hours Section -->
+    <section class="section-light">
+        <div class="container">
+            <div class="center-heading">
+                <h2>Business Hours</h2>
+            </div>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 20px;">Our team is available during these hours to assist with your inquiries and project discussions.</p>
+            
+            <div class="hours-container" id="hoursContainer">
+                <div class="hours-grid">
+                    <div class="hour-item">
+                        <div class="day">Monday - Friday</div>
+                        <div class="time">8:00 AM – 6:00 PM</div>
+                    </div>
+                    <div class="hour-item">
+                        <div class="day">Saturday</div>
+                        <div class="time">9:00 AM – 2:00 PM</div>
+                    </div>
+                    <div class="hour-item">
+                        <div class="day">Sunday</div>
+                        <div class="time">Closed</div>
+                    </div>
+                    <div class="hour-item">
+                        <div class="day">Emergency Support</div>
+                        <div class="time">24/7 for existing clients</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center; color: var(--dark-gray);">
+                    <p><i class="fas fa-info-circle" style="color: var(--primary-red);"></i> For urgent inquiries outside business hours, please call our emergency support line or send us an email.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section>
+        <div class="container">
+            <div class="center-heading">
+                <h2>Our Location</h2>
+            </div>
+            
+            <div class="map-container" id="mapContainer">
+                <div class="map-placeholder">
+                    <div class="map-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="map-caption">
+                        <p>Serving clients locally and remotely across Africa and beyond. Our digital solutions know no boundaries.</p>
+                        <p style="margin-top: 15px; font-weight: 600;"></p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <p><i class="fas fa-laptop-house" style="color: var(--primary-red);"></i> <strong>Remote Services Available:</strong> We provide comprehensive remote support and digital solutions for clients worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Your Project with CodeMatrix?</h2>
+            <p>Let's discuss your technology needs and create a customized solution that drives your business forward.</p>
+            <a href="#contactFormContainer" class="btn">Get a Quote</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>CodeMatrix</h3>
+                    <p style="color: #aaa; margin-top: 20px;">Building smart digital solutions for schools, businesses, and individuals.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="founders.html">Founders</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Methods</h3>
+                   <div class="contact-info">
+                        <p><i class="fas fa-phone"></i> 0200 928 601</p>
+                        <p><i class="fas fa-envelope"></i> infocodimatrix@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i>Mbarara (U)</p>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Business Hours</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM – 6:00 PM</p>
+                        <p><i class="fas fa-clock"></i> Sat: 9:00 AM – 2:00 PM</p>
+                        <p><i class="fas fa-clock"></i> Sun: Closed</p>
+                        <p><i class="fas fa-headset"></i> 24/7 Emergency Support</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> CodeMatrix. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Text animation for page intro
+        const pageSubtitle = document.getElementById('pageSubtitle');
+        const pageTitle = document.getElementById('pageTitle');
+        const pageDescription = document.getElementById('pageDescription');
+        
+        // Set initial state for animation
+        pageSubtitle.style.opacity = '0';
+        pageSubtitle.style.transform = 'translateY(20px)';
+        pageTitle.style.opacity = '0';
+        pageTitle.style.transform = 'translateY(20px)';
+        pageDescription.style.opacity = '0';
+        pageDescription.style.transform = 'translateY(20px)';
+        
+        // Animate elements on page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                pageSubtitle.style.animation = 'fadeInUp 1s forwards';
+            }, 300);
+            
+            setTimeout(() => {
+                pageTitle.style.animation = 'fadeInUp 1s forwards';
+            }, 600);
+            
+            setTimeout(() => {
+                pageDescription.style.animation = 'fadeInUp 1s forwards';
+            }, 900);
+        });
+
+        // Scroll animation for sections
+        const animateOnScroll = () => {
+            const contactCards = document.querySelectorAll('.contact-card');
+            const contactForm = document.getElementById('contactFormContainer');
+            const hoursContainer = document.getElementById('hoursContainer');
+            const mapContainer = document.getElementById('mapContainer');
+            
+            contactCards.forEach(card => {
+                const cardPosition = card.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (cardPosition < screenPosition) {
+                    card.classList.add('visible');
+                }
+            });
+            
+            if (contactForm) {
+                const formPosition = contactForm.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (formPosition < screenPosition) {
+                    contactForm.classList.add('visible');
+                }
+            }
+            
+            if (hoursContainer) {
+                const hoursPosition = hoursContainer.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (hoursPosition < screenPosition) {
+                    hoursContainer.classList.add('visible');
+                }
+            }
+            
+            if (mapContainer) {
+                const mapPosition = mapContainer.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if (mapPosition < screenPosition) {
+                    mapContainer.classList.add('visible');
+                }
+            }
+        };
+
+        // Initialize animation on load
+        window.addEventListener('load', animateOnScroll);
+        
+        // Update animation on scroll
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Update copyright year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '15px 0';
+                header.style.backgroundColor = 'rgba(10, 26, 58, 0.98)';
+            } else {
+                header.style.padding = '20px 0';
+                header.style.backgroundColor = 'rgba(10, 26, 58, 0.95)';
+            }
+            
+            // Trigger animations
+            animateOnScroll();
+        });
+
+        // Contact Form Validation and Submission
+        const contactForm = document.getElementById('contactForm');
+        const nameError = document.getElementById('nameError');
+        const emailError = document.getElementById('emailError');
+        const phoneError = document.getElementById('phoneError');
+        const subjectError = document.getElementById('subjectError');
+        const messageError = document.getElementById('messageError');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        // Email validation regex
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        
+        // Phone validation regex (supports various formats)
+        const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset previous errors and messages
+            resetFormErrors();
+            hideMessages();
+            
+            // Get form values
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            let isValid = true;
+            
+            // Validate Full Name
+            if (fullName === '') {
+                showError('fullName', 'Please enter your full name');
+                isValid = false;
+            }
+            
+            // Validate Email
+            if (email === '') {
+                showError('email', 'Please enter your email address');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                showError('email', 'Please enter a valid email address');
+                isValid = false;
+            }
+            
+            // Validate Phone (optional but if provided, check format)
+            if (phone !== '' && !phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''))) {
+                showError('phone', 'Please enter a valid phone number');
+                isValid = false;
+            }
+            
+            // Validate Subject
+            if (subject === '') {
+                showError('subject', 'Please enter a subject');
+                isValid = false;
+            }
+            
+            // Validate Message
+            if (message === '') {
+                showError('message', 'Please enter your message');
+                isValid = false;
+            }
+            
+            // If form is valid, simulate submission
+            if (isValid) {
+                // In a real implementation, this would be an AJAX request to a server
+                // For demo purposes, we'll simulate a successful submission
+                simulateFormSubmission();
+            }
+        });
+        
+        // Helper functions for form validation
+        function showError(fieldId, errorText) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            
+            field.classList.add('error');
+            errorElement.textContent = errorText;
+            errorElement.style.display = 'block';
+        }
+        
+        function resetFormErrors() {
+            // Remove error classes from all fields
+            document.querySelectorAll('.form-control').forEach(field => {
+                field.classList.remove('error');
+            });
+            
+            // Hide all error messages
+            document.querySelectorAll('.error-message').forEach(error => {
+                error.style.display = 'none';
+            });
+        }
+        
+        function hideMessages() {
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+        }
+        
+        function showSuccessMessage() {
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            
+            // Scroll to success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        function showErrorMessage() {
+            errorMessage.style.display = 'block';
+            successMessage.style.display = 'none';
+        }
+        
+        function simulateFormSubmission() {
+            // Show loading state on button
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call with timeout
+            setTimeout(() => {
+                // For demo, we'll randomly succeed or fail
+                const isSuccess = Math.random() > 0.3; // 70% success rate for demo
+                
+                if (isSuccess) {
+                    // Success - show success message and reset form
+                    showSuccessMessage();
+                    contactForm.reset();
+                } else {
+                    // Error - show error message
+                    showErrorMessage();
+                }
+                
+                // Reset button
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                
+                // Hide messages after 5 seconds
+                setTimeout(() => {
+                    hideMessages();
+                }, 5000);
+            }, 1500);
+        }
+        
+        // Real-time validation for email field
+        const emailField = document.getElementById('email');
+        emailField.addEventListener('blur', function() {
+            const email = this.value.trim();
+            if (email !== '' && !emailRegex.test(email)) {
+                showError('email', 'Please enter a valid email address');
+            } else {
+                this.classList.remove('error');
+                emailError.style.display = 'none';
+            }
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Contact card hover effects enhancement
+        document.querySelectorAll('.contact-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
